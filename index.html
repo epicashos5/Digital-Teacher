@@ -31,4 +31,5 @@ function renderTasks(){let t=read('tasks');$('taskList').innerHTML=t.length?t.ma
 function toggleTask(id){let t=read('tasks').map(x=>x.id===id?{...x,done:!x.done}:x);write('tasks',t);renderTasks();refresh()}
 function renderProgress(){let h=read('history');$('progressList').innerHTML=h.length?h.slice().reverse().map(x=>'<div class="lesson">'+x.date+' — '+x.score+'/'+x.total+' ('+x.pct+'%)</div>').join(''):'لم تسجل أي امتحان بعد.'}
 refresh();
+openSetup();
 </script></body></html>
