@@ -2,6 +2,20 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07152e">
+<meta name="description" content="المعلم الرقمي: منصة تعليمية عربية لتنظيم الدراسة واختيار الدولة والصف والمادة والدرس، ومتابعة الدروس والامتحانات والواجبات والتقدم الدراسي.">
+<meta name="keywords" content="المعلم الرقمي, digital-teacher, تعليم, منصة تعليمية, واجبات, امتحانات, دروس, مناهج عربية">
+<meta name="application-name" content="المعلم الرقمي">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المعلم الرقمي">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://epicashos5.github.io/Digital-Teacher/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المعلم الرقمي | منصتك التعليمية">
+<meta property="og:description" content="نظّم دراستك، تعلّم دروسك، اختبر معلوماتك وتابع واجباتك من مكان واحد.">
+<meta property="og:url" content="https://epicashos5.github.io/Digital-Teacher/">
+<meta property="og:locale" content="ar_AR">
 <title>المعلم الرقمي</title>
 <style>
 :root{color-scheme:dark;--bg:#061226;--panel:#0d2142;--line:#1b3a66;--cyan:#37d9ff;--muted:#9db3d1}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#12366a,transparent 40%),var(--bg);color:#edf6ff;font-family:Tahoma,Arial,sans-serif}.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.side{padding:22px;background:#081832;border-left:1px solid var(--line)}.brand{font-size:21px;font-weight:bold;margin-bottom:30px}.brand span{color:var(--cyan)}nav{display:grid;gap:8px}nav button,.tile,button{cursor:pointer}nav button{background:transparent;color:#b4c7e1;text-align:right;border:1px solid transparent;padding:13px;border-radius:11px}nav button.active,nav button:hover{background:#12315b;border-color:#23619a;color:white}main{padding:30px;max-width:1300px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center}.muted{color:var(--muted);line-height:1.8;font-size:14px}.hero,.card,.stat,.tile{background:linear-gradient(145deg,#102b52,#0a1a34);border:1px solid var(--line);border-radius:17px;padding:20px}.hero{margin:22px 0;background:linear-gradient(115deg,#103b75,#0b2043);padding:30px}.hero h2{font-size:27px}.btn{background:linear-gradient(135deg,#237cf4,#16bce5);border:0;color:white;border-radius:10px;padding:11px 17px;font-weight:bold}.secondary{background:#17345c;border:1px solid #2b5684}.stats,.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.tile{cursor:pointer}.tile:hover{border-color:var(--cyan)}.view{display:none}.view.show{display:block}.form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;background:#07172f;color:white;border:1px solid var(--line);border-radius:9px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.lesson,.question{padding:15px;margin:12px 0;background:#0a1b36;border:1px solid var(--line);border-radius:12px}.option{display:block;background:#10264a;padding:10px;border-radius:8px;margin:8px 0}.result{background:#0c3150;border-radius:12px;padding:14px;margin-top:14px}.foot{text-align:center;color:#718aaa;font-size:11px;margin-top:35px}@media(max-width:800px){.app{display:block}.side{padding:12px}.brand{margin-bottom:10px}nav{display:flex;overflow:auto}nav button{white-space:nowrap}main{padding:17px}.stats,.tiles{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.form,.stats,.tiles{grid-template-columns:1fr}.hero h2{font-size:21px}}
@@ -32,4 +46,6 @@ function toggleTask(id){let t=read('tasks').map(x=>x.id===id?{...x,done:!x.done}
 function renderProgress(){let h=read('history');$('progressList').innerHTML=h.length?h.slice().reverse().map(x=>'<div class="lesson">'+x.date+' — '+x.score+'/'+x.total+' ('+x.pct+'%)</div>').join(''):'لم تسجل أي امتحان بعد.'}
 refresh();
 openSetup();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+
 </script></body></html>
